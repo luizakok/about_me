@@ -53,6 +53,8 @@ html[data-lang="pt"] [data-l="en"]{display:none !important}
 .btn-dark:hover{background:var(--navy);color:var(--on-navy)}
 .btn-light{background:var(--paper);color:var(--ink)}
 .btn-light:hover{background:var(--sage);color:var(--ink)}
+.btn-koq{background:#F8E9E7;color:#A33A50}
+.btn-koq:hover{background:#F2D9D6;color:#A33A50}
 .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);align-items:center;justify-content:center;cursor:pointer}
 .head-resume{min-height:44px}
 
@@ -109,9 +111,22 @@ section{scroll-margin-top:88px}
 .recog h3{margin:0 0 10px;font-size:16px;font-weight:700}
 .recog ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .recog li{padding:6px 12px;border-radius:999px;background:var(--mist);font-size:15px;font-weight:500}
-.timeline{margin:48px 0 0;padding:0;list-style:none;position:relative}
+.tl-hint{margin:48px 0 18px;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--muted)}
+.timeline{margin:0;padding:0;list-style:none;position:relative}
+.timeline.snake::before{display:none}
+.tl-svg{position:absolute;left:0;top:0;width:40px;overflow:visible;pointer-events:none}
+.tl-base{fill:none;stroke:#B9D2CB;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8}
+.tl-draw{fill:none;stroke:var(--emerald);stroke-width:3;stroke-linecap:round}
+.tl-head{fill:var(--emerald);stroke:var(--paper);stroke-width:3}
 .timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--sage)}
 .timeline li{position:relative;padding:0 0 26px 40px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px}
+.timeline li:hover .tl-what strong{color:var(--emerald)}
+.timeline li::before{z-index:1;transition:transform .25s, background .3s, border-color .3s}
+.timeline li:hover::before{transform:scale(1.25)}
+.timeline.snake li::before{border-color:#B9D2CB}
+.timeline.snake li.reached::before{border-color:var(--emerald);background:var(--emerald)}
+.timeline.snake li .tl-what strong{transition:color .3s}
+.timeline.snake li:not(.reached) .tl-when{color:var(--muted)}
 .timeline li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--mist);border:3px solid var(--emerald)}
 .timeline li.now::before{background:var(--emerald)}
 .tl-when{font-weight:600;color:var(--emerald);font-size:16px;padding-top:2px}
@@ -251,6 +266,7 @@ section{scroll-margin-top:88px}
 <div class="contact">
 <a class="btn btn-light mail" href="mailto:luizakok@gmail.com">luizakok@gmail.com</a>
 <a class="btn btn-light" href="https://www.linkedin.com/in/luiza-kok" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn btn-koq" href="https://substack.com/@koquetel" target="_blank" rel="noopener"><span data-l="en">Koquetel newsletter</span><span data-l="pt">Newsletter Koquetel</span></a>
 <a class="btn btn-dark resume" href="resume.pdf" download="Luiza-Kok-resume.pdf"><span data-l="en">Download résumé</span><span data-l="pt">Baixar currículo</span></a>
 </div>
 </div>
@@ -297,15 +313,17 @@ section{scroll-margin-top:88px}
 </ul>
 </div>
 
-<ol class="timeline" aria-label="Career">
-<li><span class="tl-when">2014–2017</span><span class="tl-what"><strong>AIESEC</strong><span data-l="en">From sales coordinator to President of AIESEC in FGV, leading 60 people to 153% growth in exchanges.</span><span data-l="pt">De coordenadora de vendas a presidente da AIESEC na FGV, liderando 60 pessoas e crescendo 153% em intercâmbios.</span></span></li>
-<li><span class="tl-when">2016–2017</span><span class="tl-what"><strong>99jobs</strong><span data-l="en">HR innovation: gamified selection processes for clients' trainee and internship programs.</span><span data-l="pt">Inovação em RH: processos seletivos gamificados para programas de trainee e estágio dos clientes.</span></span></li>
-<li><span class="tl-when">2017</span><span class="tl-what"><strong>WeWork</strong><span data-l="en">Marketing during WeWork's arrival in Brazil: go-to-market, events and the sales funnel.</span><span data-l="pt">Marketing na chegada da WeWork ao Brasil: go-to-market, eventos e funil de vendas.</span></span></li>
-<li><span class="tl-when">2018</span><span class="tl-what"><strong>FGV-EAESP</strong><span data-l="en">Bachelor's in Business Administration.</span><span data-l="pt">Bacharelado em Administração de Empresas.</span></span></li>
-<li><span class="tl-when">2019–2021</span><span class="tl-what"><strong>GPA</strong><span data-l="en">Open innovation at GPA Labs, then employee experience and employer branding for 50,000+ employees.</span><span data-l="pt">Inovação aberta no GPA Labs, depois experiência do colaborador e marca empregadora para mais de 50 mil colaboradores.</span></span></li>
-<li><span class="tl-when">2020–2021</span><span class="tl-what"><strong>BR Angels</strong><span data-l="en">Startup screening for an angel investment group of 100+ CEOs.</span><span data-l="pt">Screening de startups para um grupo de investimento-anjo com mais de 100 CEOs.</span></span></li>
-<li><span class="tl-when"><span data-l="en">2021–today</span><span data-l="pt">2021–hoje</span></span><span class="tl-what"><strong>Itaú Unibanco</strong><span data-l="en">Culture and leadership development, then product management for HR, up to Group Product Manager.</span><span data-l="pt">Cultura e desenvolvimento de liderança, depois gestão de produto para RH, até Group Product Manager.</span></span></li>
+<p class="tl-hint" data-l="en">From now, back to where it started.</p>
+<p class="tl-hint" data-l="pt">Do agora até onde tudo começou.</p>
+<ol class="timeline" aria-label="Career" data-label-en="Career" data-label-pt="Carreira">
 <li class="now"><span class="tl-when">2026–2027</span><span class="tl-what"><strong>Cornell Tech</strong><span data-l="en">One-year MBA in New York, sponsored by Itaú.</span><span data-l="pt">MBA de um ano em Nova York, patrocinado pelo Itaú.</span></span></li>
+<li><span class="tl-when"><span data-l="en">2021–today</span><span data-l="pt">2021–hoje</span></span><span class="tl-what"><strong>Itaú Unibanco</strong><span data-l="en">Culture and leadership development, then product management for HR, up to Group Product Manager.</span><span data-l="pt">Cultura e desenvolvimento de liderança, depois gestão de produto para RH, até Group Product Manager.</span></span></li>
+<li><span class="tl-when">2020–2021</span><span class="tl-what"><strong>BR Angels</strong><span data-l="en">Startup screening for an angel investment group of 100+ CEOs.</span><span data-l="pt">Screening de startups para um grupo de investimento-anjo com mais de 100 CEOs.</span></span></li>
+<li><span class="tl-when">2019–2021</span><span class="tl-what"><strong>GPA</strong><span data-l="en">Open innovation at GPA Labs, then employee experience and employer branding for 50,000+ employees.</span><span data-l="pt">Inovação aberta no GPA Labs, depois experiência do colaborador e marca empregadora para mais de 50 mil colaboradores.</span></span></li>
+<li><span class="tl-when">2018</span><span class="tl-what"><strong>FGV-EAESP</strong><span data-l="en">Bachelor's in Business Administration.</span><span data-l="pt">Bacharelado em Administração de Empresas.</span></span></li>
+<li><span class="tl-when">2017</span><span class="tl-what"><strong>WeWork</strong><span data-l="en">Marketing during WeWork's arrival in Brazil: go-to-market, events and the sales funnel.</span><span data-l="pt">Marketing na chegada da WeWork ao Brasil: go-to-market, eventos e funil de vendas.</span></span></li>
+<li><span class="tl-when">2016–2017</span><span class="tl-what"><strong>99jobs</strong><span data-l="en">HR innovation: gamified selection processes for clients' trainee and internship programs.</span><span data-l="pt">Inovação em RH: processos seletivos gamificados para programas de trainee e estágio dos clientes.</span></span></li>
+<li><span class="tl-when">2014–2017</span><span class="tl-what"><strong>AIESEC</strong><span data-l="en">From sales coordinator to President of AIESEC in FGV, leading 60 people to 153% growth in exchanges.</span><span data-l="pt">De coordenadora de vendas a presidente da AIESEC na FGV, liderando 60 pessoas e crescendo 153% em intercâmbios.</span></span></li>
 </ol>
 </div>
 <figure class="story-photo">
@@ -630,6 +648,54 @@ section{scroll-margin-top:88px}
         });
     });
   });
+
+  /* ---------- timeline snake ---------- */
+  (function(){
+    var ol = document.querySelector('.timeline');
+    if (!ol || !('getTotalLength' in document.createElementNS('http://www.w3.org/2000/svg','path'))) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class','tl-svg'); svg.setAttribute('aria-hidden','true');
+    var base = document.createElementNS(NS, 'path'); base.setAttribute('class','tl-base');
+    var draw = document.createElementNS(NS, 'path'); draw.setAttribute('class','tl-draw');
+    var head = document.createElementNS(NS, 'circle'); head.setAttribute('class','tl-head'); head.setAttribute('r','6');
+    svg.appendChild(base); svg.appendChild(draw); svg.appendChild(head);
+    ol.insertBefore(svg, ol.firstChild);
+    ol.classList.add('snake');
+    var items = [].slice.call(ol.querySelectorAll('li'));
+    var total = 0, stops = [], ticking = false;
+    function layout(){
+      var pts = items.map(function(li){ return [8, li.offsetTop + 15]; });
+      if (pts.length < 2) return;
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      stops = [0]; total = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i-1], b = pts[i], dy = b[1] - a[1], cx = (i % 2) ? 30 : -14;
+        var seg = ' C' + cx + ' ' + (a[1] + dy * 0.3) + ' ' + cx + ' ' + (a[1] + dy * 0.7) + ' ' + b[0] + ' ' + b[1];
+        var tmp = document.createElementNS(NS, 'path'); tmp.setAttribute('d', 'M' + a[0] + ' ' + a[1] + seg);
+        svg.appendChild(tmp); total += tmp.getTotalLength(); svg.removeChild(tmp);
+        stops.push(total); d += seg;
+      }
+      svg.setAttribute('height', ol.offsetHeight); svg.style.height = ol.offsetHeight + 'px';
+      base.setAttribute('d', d); draw.setAttribute('d', d);
+      draw.style.strokeDasharray = total + ' ' + total;
+      update();
+    }
+    function update(){
+      ticking = false;
+      var r = ol.getBoundingClientRect(), vh = window.innerHeight;
+      var p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.62 - r.top - 15) / Math.max(1, r.height - 40)));
+      var len = total * p;
+      draw.style.strokeDashoffset = total - len;
+      var pt = draw.getPointAtLength(len);
+      head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y);
+      items.forEach(function(li, i){ li.classList.toggle('reached', len >= stops[i] - 1); });
+    }
+    window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(ol);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
+  })();
 
   setLang(initial);
 })();
