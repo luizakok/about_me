@@ -133,6 +133,24 @@ section{scroll-margin-top:88px}
 .tl-what strong{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.25}
 .tl-what span{display:block;color:var(--muted);font-size:17px;max-width:60ch}
 
+.venn{margin:8px 0 56px;padding:clamp(22px, 4vw, 40px);background:var(--paper);border-radius:28px}
+.venn-lead{margin:0 0 20px;font-family:var(--serif);font-size:clamp(24px, 3vw, 34px);line-height:1.3;max-width:30ch}
+.venn-body{display:grid;grid-template-columns:minmax(0, 380px) minmax(0, 1fr);gap:clamp(20px, 4vw, 48px);align-items:center}
+.venn-svg{width:100%;height:auto;display:block}
+.vc circle{fill-opacity:.2;stroke:var(--paper);stroke-width:2;transition:fill-opacity .3s;cursor:pointer}
+.venn[data-active="innovation"] .vc[data-k="innovation"] circle,.venn[data-active="people"] .vc[data-k="people"] circle,.venn[data-active="tech"] .vc[data-k="tech"] circle{fill-opacity:.55}
+.venn[data-active="center"] .vc circle{fill-opacity:.32}
+.vlabels text{font:600 15px var(--sans);fill:var(--ink)}
+.vme{cursor:pointer}
+.vme circle{fill:var(--ink);transition:transform .3s;transform-origin:180px 152px}
+.venn[data-active="center"] .vme circle{transform:scale(1.12)}
+.vme text{font:italic 15px var(--serif);fill:var(--on-navy)}
+.venn-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.venn-tabs button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--mist);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.venn-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--on-navy)}
+.venn-cap p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:46ch}
+.tl-what strong .tl-logo{display:inline-flex;max-width:none;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;margin-right:10px;border-radius:9px;background:var(--paper);box-shadow:0 0 0 1px var(--sage);font:700 11px var(--sans);letter-spacing:.02em;color:var(--navy);vertical-align:3px}
+.tl-what .tl-logo img{max-width:22px;max-height:22px;display:block}
 /* work */
 .work-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px}
 .card{background:var(--paper);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px}
@@ -206,6 +224,8 @@ section{scroll-margin-top:88px}
   .life{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width: 640px){
+  .venn-body{grid-template-columns:minmax(0,1fr)}
+  .venn-svg{max-width:320px;margin:0 auto}
   .hero-grid{grid-template-columns:minmax(0,1fr) 76px;grid-template-areas:"hello avatar" "flow flow";column-gap:16px}
   .avatar-wrap{align-self:center;margin-bottom:clamp(14px, 2vw, 28px)}
   .hero-grid .hello{align-self:center}
@@ -266,7 +286,7 @@ section{scroll-margin-top:88px}
 <div class="contact">
 <a class="btn btn-light mail" href="mailto:luizakok@gmail.com">luizakok@gmail.com</a>
 <a class="btn btn-light" href="https://www.linkedin.com/in/luiza-kok" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn btn-koq" href="https://substack.com/@koquetel" target="_blank" rel="noopener"><span data-l="en">Koquetel newsletter</span><span data-l="pt">Newsletter Koquetel</span></a>
+<a class="btn btn-light" href="https://substack.com/@koquetel" target="_blank" rel="noopener"><span data-l="en">Subscribe to Koquetel</span><span data-l="pt">Assine o Koquetel</span></a>
 <a class="btn btn-dark resume" href="resume.pdf" download="Luiza-Kok-resume.pdf"><span data-l="en">Download résumé</span><span data-l="pt">Baixar currículo</span></a>
 </div>
 </div>
@@ -280,6 +300,36 @@ section{scroll-margin-top:88px}
 <!-- STORY -->
 <section class="wrap sec" id="story">
 <h2 data-l="en">My story</h2><h2 data-l="pt">Minha história</h2>
+<div class="venn">
+<p class="venn-lead" data-l="en">My work lives where innovation, people and technology meet.</p>
+<p class="venn-lead" data-l="pt">Meu trabalho acontece onde inovação, pessoas e tecnologia se encontram.</p>
+<div class="venn-body">
+<svg class="venn-svg" viewBox="0 0 360 330" role="img" aria-labelledby="vennTitle">
+<title id="vennTitle">Venn diagram: innovation, people and technology overlap in the middle</title>
+<g class="vc" data-k="innovation"><circle cx="130" cy="120" r="104" fill="#0B6B52"/></g>
+<g class="vc" data-k="people"><circle cx="230" cy="120" r="104" fill="#12284A"/></g>
+<g class="vc" data-k="tech"><circle cx="180" cy="208" r="104" fill="#2E8C9A"/></g>
+<g class="vlabels" aria-hidden="true">
+<text x="78" y="92" text-anchor="middle" data-l="en">Innovation</text><text x="78" y="92" text-anchor="middle" data-l="pt">Inovação</text>
+<text x="282" y="92" text-anchor="middle" data-l="en">People</text><text x="282" y="92" text-anchor="middle" data-l="pt">Pessoas</text>
+<text x="180" y="284" text-anchor="middle" data-l="en">Technology</text><text x="180" y="284" text-anchor="middle" data-l="pt">Tecnologia</text>
+</g>
+<g class="vme" data-k="center"><circle cx="180" cy="152" r="27"/><text x="180" y="158" text-anchor="middle">Luiza</text></g>
+</svg>
+<div class="venn-panel">
+<div class="venn-tabs" role="group" aria-label="Venn diagram / Diagrama">
+<button type="button" data-k="center" aria-pressed="true"><span data-l="en">All three</span><span data-l="pt">Os três</span></button>
+<button type="button" data-k="innovation" aria-pressed="false"><span data-l="en">Innovation</span><span data-l="pt">Inovação</span></button>
+<button type="button" data-k="people" aria-pressed="false"><span data-l="en">People</span><span data-l="pt">Pessoas</span></button>
+<button type="button" data-k="tech" aria-pressed="false"><span data-l="en">Technology</span><span data-l="pt">Tecnologia</span></button>
+</div>
+<div class="venn-cap" data-k="center" aria-live="polite"><p data-l="en">The middle is where I do my best work: using technology and new ideas to change how people learn, grow and work.</p><p data-l="pt">No meio é onde faço meu melhor trabalho: usar tecnologia e ideias novas para mudar como as pessoas aprendem, crescem e trabalham.</p></div>
+<div class="venn-cap" data-k="innovation" hidden><p data-l="en">Open innovation at GPA Labs, with 20+ startup pilots. Startup screening at BR Angels. Gamified hiring at 99jobs.</p><p data-l="pt">Inovação aberta no GPA Labs, com mais de 20 pilotos com startups. Screening de startups no BR Angels. Processos seletivos gamificados na 99jobs.</p></div>
+<div class="venn-cap" data-k="people" hidden><p data-l="en">Culture and leadership at Itaú, employee experience for 50,000+ people at GPA, and 20+ talks on career and learning plans.</p><p data-l="pt">Cultura e liderança no Itaú, experiência do colaborador para mais de 50 mil pessoas no GPA e mais de 20 palestras sobre carreira e planos de aprendizagem.</p></div>
+<div class="venn-cap" data-k="tech" hidden><p data-l="en">HR products at Itaú: a skills-based platform with AI agents for 90,000+ employees. Now studying AI at Cornell Tech.</p><p data-l="pt">Produtos de RH no Itaú: uma plataforma baseada em skills com agentes de IA para mais de 90 mil colaboradores. Agora estudando IA na Cornell Tech.</p></div>
+</div>
+</div>
+</div>
 <div class="story">
 <div>
 <div data-l="en">
@@ -316,14 +366,14 @@ section{scroll-margin-top:88px}
 <p class="tl-hint" data-l="en">From now, back to where it started.</p>
 <p class="tl-hint" data-l="pt">Do agora até onde tudo começou.</p>
 <ol class="timeline" aria-label="Career" data-label-en="Career" data-label-pt="Carreira">
-<li class="now"><span class="tl-when">2026–2027</span><span class="tl-what"><strong>Cornell Tech</strong><span data-l="en">One-year MBA in New York, sponsored by Itaú.</span><span data-l="pt">MBA de um ano em Nova York, patrocinado pelo Itaú.</span></span></li>
-<li><span class="tl-when"><span data-l="en">2021–today</span><span data-l="pt">2021–hoje</span></span><span class="tl-what"><strong>Itaú Unibanco</strong><span data-l="en">Culture and leadership development, then product management for HR, up to Group Product Manager.</span><span data-l="pt">Cultura e desenvolvimento de liderança, depois gestão de produto para RH, até Group Product Manager.</span></span></li>
-<li><span class="tl-when">2020–2021</span><span class="tl-what"><strong>BR Angels</strong><span data-l="en">Startup screening for an angel investment group of 100+ CEOs.</span><span data-l="pt">Screening de startups para um grupo de investimento-anjo com mais de 100 CEOs.</span></span></li>
-<li><span class="tl-when">2019–2021</span><span class="tl-what"><strong>GPA</strong><span data-l="en">Open innovation at GPA Labs, then employee experience and employer branding for 50,000+ employees.</span><span data-l="pt">Inovação aberta no GPA Labs, depois experiência do colaborador e marca empregadora para mais de 50 mil colaboradores.</span></span></li>
-<li><span class="tl-when">2018</span><span class="tl-what"><strong>FGV-EAESP</strong><span data-l="en">Bachelor's in Business Administration.</span><span data-l="pt">Bacharelado em Administração de Empresas.</span></span></li>
-<li><span class="tl-when">2017</span><span class="tl-what"><strong>WeWork</strong><span data-l="en">Marketing during WeWork's arrival in Brazil: go-to-market, events and the sales funnel.</span><span data-l="pt">Marketing na chegada da WeWork ao Brasil: go-to-market, eventos e funil de vendas.</span></span></li>
-<li><span class="tl-when">2016–2017</span><span class="tl-what"><strong>99jobs</strong><span data-l="en">HR innovation: gamified selection processes for clients' trainee and internship programs.</span><span data-l="pt">Inovação em RH: processos seletivos gamificados para programas de trainee e estágio dos clientes.</span></span></li>
-<li><span class="tl-when">2014–2017</span><span class="tl-what"><strong>AIESEC</strong><span data-l="en">From sales coordinator to President of AIESEC in FGV, leading 60 people to 153% growth in exchanges.</span><span data-l="pt">De coordenadora de vendas a presidente da AIESEC na FGV, liderando 60 pessoas e crescendo 153% em intercâmbios.</span></span></li>
+<li class="now"><span class="tl-when">2026–2027</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">CT</span>Cornell Tech</strong><span data-l="en">One-year MBA in New York, sponsored by Itaú.</span><span data-l="pt">MBA de um ano em Nova York, patrocinado pelo Itaú.</span></span></li>
+<li><span class="tl-when"><span data-l="en">2021–today</span><span data-l="pt">2021–hoje</span></span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">itaú</span>Itaú Unibanco</strong><span data-l="en">Culture and leadership development, then product management for HR, up to Group Product Manager.</span><span data-l="pt">Cultura e desenvolvimento de liderança, depois gestão de produto para RH, até Group Product Manager.</span></span></li>
+<li><span class="tl-when">2020–2021</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">BR</span>BR Angels</strong><span data-l="en">Startup screening for an angel investment group of 100+ CEOs.</span><span data-l="pt">Screening de startups para um grupo de investimento-anjo com mais de 100 CEOs.</span></span></li>
+<li><span class="tl-when">2019–2021</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">GPA</span>GPA</strong><span data-l="en">Open innovation at GPA Labs, then employee experience and employer branding for 50,000+ employees.</span><span data-l="pt">Inovação aberta no GPA Labs, depois experiência do colaborador e marca empregadora para mais de 50 mil colaboradores.</span></span></li>
+<li><span class="tl-when">2018</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">FGV</span>FGV-EAESP</strong><span data-l="en">Bachelor's in Business Administration.</span><span data-l="pt">Bacharelado em Administração de Empresas.</span></span></li>
+<li><span class="tl-when">2017</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">W</span>WeWork</strong><span data-l="en">Marketing during WeWork's arrival in Brazil: go-to-market, events and the sales funnel.</span><span data-l="pt">Marketing na chegada da WeWork ao Brasil: go-to-market, eventos e funil de vendas.</span></span></li>
+<li><span class="tl-when">2016–2017</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">99</span>99jobs</strong><span data-l="en">HR innovation: gamified selection processes for clients' trainee and internship programs.</span><span data-l="pt">Inovação em RH: processos seletivos gamificados para programas de trainee e estágio dos clientes.</span></span></li>
+<li><span class="tl-when">2014–2017</span><span class="tl-what"><strong><span class="tl-logo" aria-hidden="true">A</span>AIESEC</strong><span data-l="en">From sales coordinator to President of AIESEC in FGV, leading 60 people to 153% growth in exchanges.</span><span data-l="pt">De coordenadora de vendas a presidente da AIESEC na FGV, liderando 60 pessoas e crescendo 153% em intercâmbios.</span></span></li>
 </ol>
 </div>
 <figure class="story-photo">
@@ -648,6 +698,23 @@ section{scroll-margin-top:88px}
         });
     });
   });
+
+  /* ---------- venn ---------- */
+  (function(){
+    var v = document.querySelector('.venn'); if (!v) return;
+    function show(k){
+      v.setAttribute('data-active', k);
+      v.querySelectorAll('.venn-tabs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === k)); });
+      v.querySelectorAll('.venn-cap').forEach(function(c){ c.hidden = c.getAttribute('data-k') !== k; });
+    }
+    v.querySelectorAll('.venn-tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-k')); }); });
+    v.querySelectorAll('.vc, .vme').forEach(function(g){
+      var k = g.getAttribute('data-k');
+      g.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') show(k); });
+      g.addEventListener('click', function(){ show(k); });
+    });
+    show('center');
+  })();
 
   /* ---------- timeline snake ---------- */
   (function(){
